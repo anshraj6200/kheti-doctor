@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1f4d2b" />
+    <meta name="description" content="Kheti Doctor: photograph a crop leaf and get the likely disease and what to do, in Hindi and English. The AI runs on your phone." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <title>Kheti Doctor · खेती डॉक्टर</title>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#"><span class="leaf" aria-hidden="true"></span><span data-t="brand">Kheti Doctor</span></a>
+      <div class="langs" role="group" aria-label="Language"><button data-lang="en">English</button><button data-lang="hi">हिंदी</button></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 data-t="h1">Photograph a leaf.<br />Know the disease.</h1>
+        <p class="lede" data-t="lede">Take a clear photo of one affected leaf. The AI checks it on your phone, shows where it looked, and tells you what to do next.</p>
+      </section>
+
+      <section class="pick" id="pick">
+        <div class="buttons">
+          <label class="big primary"><input id="camera" type="file" accept="image/*" capture="environment" /><span data-t="camera">📷 Take photo</span></label>
+          <label class="big"><input id="gallery" type="file" accept="image/*" /><span data-t="gallery">🖼️ Choose from gallery</span></label>
+        </div>
+        <p class="muted small" data-t="tips">Tips: one leaf, filling most of the photo, in daylight, in focus.</p>
+        <div class="samples"><span class="muted small" data-t="try">Or try a sample:</span><div id="samples"></div></div>
+        <p class="status" id="status" role="status"></p>
+      </section>
+
+      <section class="result" id="result" hidden aria-live="polite">
+        <div class="photo">
+          <div class="frame"><canvas id="photo" width="448" height="448"></canvas><canvas id="heat" width="448" height="448"></canvas></div>
+          <label class="toggle"><input type="checkbox" id="showHeat" checked /> <span data-t="heat">Show where the AI looked</span></label>
+        </div>
+        <div class="diag" id="diag"></div>
+      </section>
+
+      <section class="info">
+        <div class="card">
+          <h2 data-t="cropsH">Crops it knows</h2>
+          <p id="crops"></p>
+          <p class="note" data-t="notYet">Rice, wheat, brinjal, chilli and other crops are not supported yet. A photo of those may get a wrong answer.</p>
+        </div>
+        <div class="card">
+          <h2 data-t="howH">How it works</h2>
+          <ol class="how">
+            <li data-t="how1">A MobileNetV2 neural network, pre-trained on ImageNet and adapted to 38 leaf classes, runs inside your browser with TensorFlow.js. Your photo is never uploaded.</li>
+            <li data-t="how2">It was trained on PlantVillage lab photos pasted onto random soil, foliage and sky backgrounds, so it works better on real field photos.</li>
+            <li data-t="how3">The heatmap is a class activation map: the parts of the leaf that most influenced the answer.</li>
+          </ol>
+          <div class="stats" id="stats"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p data-t="disclaimer">This is a learning project, not a replacement for an agriculture expert. Always confirm with your Krishi Vigyan Kendra before spraying.</p>
+      <p>Data: <a href="https://github.com/spMohanty/PlantVillage-Dataset" target="_blank" rel="noopener">PlantVillage</a> (CC BY-SA 3.0), <a href="https://github.com/pratikkayal/PlantDoc-Dataset" target="_blank" rel="noopener">PlantDoc</a> (CC BY 4.0) · Built by <a href="https://anshraj6200.github.io" target="_blank" rel="noopener">Ansh Raj</a> · <a href="https://github.com/anshraj6200/kheti-doctor" target="_blank" rel="noopener">Code</a></p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

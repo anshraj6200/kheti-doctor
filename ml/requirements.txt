@@ -1,0 +1,10 @@
+# training / export
+tensorflow-cpu>=2.16
+keras>=3.0
+scikit-learn>=1.4
+scipy>=1.11
+numpy>=1.26
+pillow>=10.0
+tensorflowjs>=4.20   # install with --no-deps; see README
+# tests
+pytest>=7
